@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary:        #58cc02;
+  --color-primary-dark:   #46a302;
+  --color-primary-light:  #d7ffb8;
+  --color-secondary:      #1cb0f6;
+  --color-secondary-dark: #0f8fcf;
+  --color-accent:         #ffc800;
+  --color-warn:           #ff9600;
+  --color-danger:         #ff4b4b;
+  --color-bg:             #f7f8fa;
+  --color-surface:        #ffffff;
+  --color-border:         #e5e5e5;
+  --color-text:           #2b2d3a;
+  --color-mute:           #6c7280;
+
+  --font-sans: var(--font-heebo), system-ui, -apple-system, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body { direction: rtl; }
+
+/* English-answer inputs render LTR */
+input[data-eng="true"] {
+  direction: ltr;
+  text-align: center;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Pop-in animation for feedback banners */
+@keyframes popIn {
+  0%   { transform: scale(0.85); opacity: 0; }
+  60%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
+.pop-in { animation: popIn 0.3s ease-out; }
+
+/* Chunky button press */
+.btn-press { transition: transform 0.06s, border-bottom-width 0.06s; }
+.btn-press:active { transform: translateY(2px); border-bottom-width: 2px !important; }
