@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { GameHeader, StatsRow, FeedbackBanner, SpeakButton, GameSummary, LevelTabs, Level } from '@/components/GameShell';
+import { GameHeader, StatsRow, FeedbackBanner, SpeakButton, GameSummary, LevelTabs, Level, ActionBar } from '@/components/GameShell';
 
 type Word = { id: number; english: string; hebrew: string; category: string; image: string | null };
 type Round = { target: Word; choices: Word[] };
@@ -149,12 +149,12 @@ export default function PictureMatchGame() {
           </div>
 
           {feedback && (
-            <div className="mt-4">
+            <ActionBar>
               <FeedbackBanner {...feedback} />
               <button onClick={next} className="btn-press w-full bg-primary text-white font-extrabold text-lg rounded-2xl border-b-4 border-primary-dark min-h-14">
                 המשך ➡️
               </button>
-            </div>
+            </ActionBar>
           )}
         </>
       )}

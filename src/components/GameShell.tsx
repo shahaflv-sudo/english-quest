@@ -113,6 +113,17 @@ export function SpeakButton({ text, label = '🔊 שמע מילה' }: { text: st
   );
 }
 
+export function ActionBar({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      className="fixed inset-x-0 bottom-0 z-20 bg-bg/95 backdrop-blur border-t-2 border-border px-3 py-3"
+      style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+    >
+      <div className="max-w-2xl mx-auto space-y-2">{children}</div>
+    </div>
+  );
+}
+
 export function GameSummary({ score, correct, total, hints, onReplay }: { score: number; correct: number; total: number; hints?: number; onReplay: () => void }) {
   const router = useRouter();
   return (

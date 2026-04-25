@@ -8,7 +8,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
   return (
     <div className="min-h-dvh">
       <TopBar username={user.username} />
-      <main className="max-w-2xl mx-auto px-3 pb-24 pt-3">{children}</main>
+      <main className="max-w-2xl mx-auto px-3 pb-44 pt-3">{children}</main>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { GameHeader, StatsRow, HebrewPrompt, FeedbackBanner, GameSummary, LevelTabs, Level } from '@/components/GameShell';
+import { GameHeader, StatsRow, HebrewPrompt, FeedbackBanner, GameSummary, LevelTabs, Level, ActionBar } from '@/components/GameShell';
 
 const GAME_KEY = 'sentence_mason';
 const ROUNDS = 10;
@@ -201,12 +201,12 @@ export default function SentenceMasonGame() {
         })}
       </div>
       {locked ? (
-        <>
+        <ActionBar>
           {feedback && <FeedbackBanner {...feedback} />}
           <button onClick={next} className="btn-press w-full bg-primary text-white font-extrabold text-lg rounded-2xl border-b-4 border-primary-dark min-h-14">
             המשך ➡️
           </button>
-        </>
+        </ActionBar>
       ) : (
         <div className="grid grid-cols-3 gap-2">
           <button type="button" onClick={backspace} disabled={noWords}

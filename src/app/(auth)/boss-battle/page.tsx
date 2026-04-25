@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { GameHeader, FeedbackBanner, HintBox, SpeakButton, GameSummary, LevelTabs, Level } from '@/components/GameShell';
+import { GameHeader, FeedbackBanner, HintBox, SpeakButton, GameSummary, LevelTabs, Level, ActionBar } from '@/components/GameShell';
 
 type Word = { id: number; english: string; hebrew: string; image: string | null; category: string };
 type Verdict = 'perfect' | 'almost' | 'wrong';
@@ -181,12 +181,12 @@ export default function BossBattleGame() {
           {hintActive && <HintBox><span dir="ltr" style={{ letterSpacing: '0.4rem', fontSize: '1.4rem' }}>{hintPattern(word.english)}</span></HintBox>}
 
           {locked ? (
-            <>
+            <ActionBar>
               {feedback && <FeedbackBanner {...feedback} />}
               <button onClick={next} className="btn-press w-full bg-primary text-white font-extrabold text-lg rounded-2xl border-b-4 border-primary-dark min-h-14">
                 המשך ➡️
               </button>
-            </>
+            </ActionBar>
           ) : (
             <form onSubmit={(e) => { e.preventDefault(); submit(); }} className="space-y-3">
               <input ref={inputRef} data-eng="true" type="text" inputMode="text" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}

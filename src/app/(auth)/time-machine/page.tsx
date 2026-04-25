@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { GameHeader, StatsRow, FeedbackBanner, GameSummary, LevelTabs, Level } from '@/components/GameShell';
+import { GameHeader, StatsRow, FeedbackBanner, GameSummary, LevelTabs, Level, ActionBar } from '@/components/GameShell';
 import { Clock } from '@/components/Clock';
 
 const GAME_KEY = 'time_machine';
@@ -139,12 +139,12 @@ export default function TimeMatchGame() {
             })}
           </div>
           {feedback && (
-            <div className="mt-4">
+            <ActionBar>
               <FeedbackBanner {...feedback} />
               <button onClick={next} className="btn-press w-full bg-primary text-white font-extrabold text-lg rounded-2xl border-b-4 border-primary-dark min-h-14">
                 המשך ➡️
               </button>
-            </div>
+            </ActionBar>
           )}
         </>
       )}
