@@ -39,6 +39,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local SQLite data
-/data/*.db
-/data/*.db-journal
+# local SQLite data (also covers -wal, -shm, -journal sidecars)
+/data/*.db*
